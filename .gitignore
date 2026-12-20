@@ -15,7 +15,6 @@ styles/
 # Auto-generated theme file
 !temp/.gitkeep
 flag.txt
-*.vsix
 
 # IDEA
 .fleet
