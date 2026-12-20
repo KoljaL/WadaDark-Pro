@@ -2,6 +2,7 @@ export interface Colors {
   chalky: string
   coral: string
   dark: string
+  deepRed: string
   error: string
   fountainBlue: string
   green: string

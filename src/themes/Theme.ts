@@ -26,7 +26,7 @@ function mergeTheme(baseArray, overrides) {
   })
   return JSON.parse(JSON.stringify(newArr))
 }
-function configFactory(configuration) {
+function configFactory(configuration: ThemeConfiguration) {
   let result: TokenColor[] = JSON.parse(
     JSON.stringify(data.tokenColors.default),
   )
@@ -38,10 +38,15 @@ function configFactory(configuration) {
     result = mergeTheme(result, data.tokenColors.italic)
   }
 
-  // Fill in color placeholders with concrete color values
-  const colorObj: Colors = configuration.vivid
-    ? data.textColors.vivid
-    : data.textColors.classic
+  // Clone palette before applying overrides so repeated Theme.init() calls do not mutate shared data
+  const basePalette: Colors =
+    configuration.textPalette && configuration.textPalette in data.textColors
+      ? data.textColors[configuration.textPalette]
+      : configuration.vivid
+        ? data.textColors.vivid
+        : data.textColors.classic
+  const colorObj: Colors = { ...basePalette }
+
   for (const key in colorObj) {
     if (configuration[key]) {
       colorObj[key] = configuration[key]
@@ -55,39 +60,117 @@ function configFactory(configuration) {
       }
     }
   })
-  return {
-    semanticTokenColors: {
-      'annotation:dart': {
-        foreground: colorObj.whiskey,
-      },
-      enumMember: {
-        foreground: colorObj.fountainBlue,
-      },
-      macro: {
-        foreground: colorObj.whiskey,
-      },
-      memberOperatorOverload: {
-        foreground: colorObj.purple,
-      },
-      'parameter.label:dart': {
-        foreground: colorObj.lightWhite,
-      },
-      'property:dart': {
-        foreground: colorObj.whiskey,
-      },
-      tomlArrayKey: {
-        foreground: colorObj.chalky,
-      },
-      'variable:dart': {
-        foreground: colorObj.whiskey,
-      },
-      'variable.constant': {
-        foreground: colorObj.whiskey,
-      },
-      'variable.defaultLibrary': {
-        foreground: colorObj.chalky,
-      },
+
+  const baseSemanticTokens = {
+    'annotation:dart': {
+      foreground: colorObj.whiskey,
     },
+    enumMember: {
+      foreground: colorObj.fountainBlue,
+    },
+    macro: {
+      foreground: colorObj.whiskey,
+    },
+    memberOperatorOverload: {
+      foreground: colorObj.purple,
+    },
+    'parameter.label:dart': {
+      foreground: colorObj.lightWhite,
+    },
+    'property:dart': {
+      foreground: colorObj.whiskey,
+    },
+    tomlArrayKey: {
+      foreground: colorObj.chalky,
+    },
+    'variable:dart': {
+      foreground: colorObj.whiskey,
+    },
+    'variable.constant': {
+      foreground: colorObj.whiskey,
+    },
+    'variable.defaultLibrary': {
+      foreground: colorObj.chalky,
+    },
+  }
+
+  const isWada =
+    typeof configuration.textPalette === 'string' &&
+    configuration.textPalette.startsWith('wada')
+
+  const semanticTokenColors = isWada
+    ? {
+        ...baseSemanticTokens,
+        class: {
+          foreground: colorObj.chalky,
+        },
+        comment: {
+          foreground: colorObj.lightDark,
+          fontStyle: configuration.italic ? 'italic' : '',
+        },
+        enum: {
+          foreground: colorObj.chalky,
+        },
+        function: {
+          foreground: colorObj.malibu,
+        },
+        'function.defaultLibrary': {
+          foreground: colorObj.fountainBlue,
+        },
+        interface: {
+          foreground: colorObj.chalky,
+        },
+        keyword: {
+          foreground: colorObj.purple,
+        },
+        method: {
+          foreground: colorObj.malibu,
+        },
+        namespace: {
+          foreground: colorObj.chalky,
+        },
+        number: {
+          foreground: colorObj.whiskey,
+        },
+        operator: {
+          foreground: colorObj.fountainBlue,
+        },
+        parameter: {
+          foreground: colorObj.lightWhite,
+          fontStyle: configuration.italic ? 'italic' : '',
+        },
+        property: {
+          foreground: colorObj.coral,
+        },
+        'property.readonly': {
+          foreground: colorObj.whiskey,
+        },
+        regexp: {
+          foreground: colorObj.fountainBlue,
+        },
+        string: {
+          foreground: colorObj.green,
+        },
+        struct: {
+          foreground: colorObj.chalky,
+        },
+        type: {
+          foreground: colorObj.chalky,
+        },
+        typeParameter: {
+          foreground: colorObj.chalky,
+        },
+        variable: {
+          foreground: colorObj.coral,
+        },
+        'variable.readonly': {
+          foreground: colorObj.whiskey,
+        },
+      }
+    : baseSemanticTokens
+
+  return {
+    semanticTokenColors,
     tokenColors: result,
   }
 }
@@ -100,12 +183,15 @@ export class Theme {
   colors
 
   constructor(configuration: ThemeConfiguration) {
+    if (configuration.name) {
+      this.name = configuration.name
+    }
     const themeTokens = configFactory(configuration)
     this.semanticTokenColors = themeTokens.semanticTokenColors
     this.tokenColors = themeTokens.tokenColors
     // this.colors = createEditorTokens(configuration)
   }
-  static async init(config) {
+  static async init(config: ThemeConfiguration) {
     const result = {
       ...new Theme(config),
       colors: await createEditorTokens(config),

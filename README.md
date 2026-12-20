@@ -1,3 +1,7 @@
+> **Wada One Dark (Lokaler Fork von One Dark Pro):** Dieser Fork erweitert das ursprüngliche One Dark Pro (MIT-Lizenz bleibt vollständig erhalten) um ein eigenständiges, parallel installierbares VS-Code-Theme mit 12 von Sanzo Wada inspirierten dunklen Varianten (historisch orientierte Annäherungen, u. a. *Balanced*, *Deep*, *Vivid*, *Darker*, *Night Flat*, *Botanical*, *Mineral*, *Autumn*, *Sumi & Gold*, *High Separation* sowie die kontraststärkeren Varianten *Vivid HC* und *High Separation HC*). Die kontrastärmeren Wada-Varianten *Soft*, *Flat* und *Mix* wurden entfernt; alle 5 originalen One Dark Pro Themes bleiben unverändert enthalten. Zudem wurden semantische Tokens und Kontraste für Web/Webserver sowie Arduino/ESP (PlatformIO) ergänzt. **Eine Installation über den VS Code Marketplace ist nicht möglich** — installiere das Theme lokal über die erzeugte Datei [`wada-one-dark-3.20.7.vsix`](./wada-one-dark-3.20.7.vsix) (z. B. per `code --install-extension wada-one-dark-3.20.7.vsix` oder in VS Code über *Extensions → „…“ → Install from VSIX…*).
+
+---
+
 # [One Dark Pro](https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme)
 
 ## [GitHub Repo](https://github.com/Binaryify/OneDark-Pro) 

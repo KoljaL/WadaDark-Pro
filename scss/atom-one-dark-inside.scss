@@ -21,7 +21,19 @@ hue-6-2: #e6c07b
   &[data-vscode-theme-name='One Dark Pro Mix'],
   &[data-vscode-theme-name='One Dark Pro Flat'],
   &[data-vscode-theme-name='One Dark Pro Darker'],
-  &[data-vscode-theme-name='One Dark Pro'] {
+  &[data-vscode-theme-name='One Dark Pro'],
+  &[data-vscode-theme-name='Wada One Dark'],
+  &[data-vscode-theme-name='Wada One Dark Deep'],
+  &[data-vscode-theme-name='Wada One Dark Vivid'],
+  &[data-vscode-theme-name='Wada One Dark Darker'],
+  &[data-vscode-theme-name='Wada One Dark Night Flat'],
+  &[data-vscode-theme-name='Wada One Dark Botanical'],
+  &[data-vscode-theme-name='Wada One Dark Mineral'],
+  &[data-vscode-theme-name='Wada One Dark Autumn'],
+  &[data-vscode-theme-name='Wada One Dark Sumi & Gold'],
+  &[data-vscode-theme-name='Wada One Dark High Separation'],
+  &[data-vscode-theme-name='Wada One Dark Vivid HC'],
+  &[data-vscode-theme-name='Wada One Dark High Separation HC'] {
     .hljs {
       display: block;
       overflow-x: auto;

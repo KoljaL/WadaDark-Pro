@@ -1,9 +1,9 @@
 {
-  "name": "material-theme",
-  "displayName": "One Dark Pro",
-  "description": "Atom's iconic One Dark theme for Visual Studio Code",
+  "name": "wada-one-dark",
+  "displayName": "Wada One Dark",
+  "description": "Sanzo Wada inspired dark theme variants built alongside One Dark Pro",
   "version": "3.20.7",
-  "publisher": "zhuangtongfa",
+  "publisher": "wada-one-dark",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/Binaryify/OneDark-Pro/issues"
@@ -20,7 +20,6 @@
     "onStartupFinished"
   ],
   "main": "./out/extension.js",
-  "browser": "./out/web/extension.js",
   "categories": [
     "Themes"
   ],
@@ -29,6 +28,7 @@
     "workspace"
   ],
   "scripts": {
+    "dev": "node scripts/dev-server.mjs",
     "docs": "docsify serve docs",
     "build:theme": "tsx --tsconfig scripts/tsconfig.json scripts/generate-theme.ts",
     "build:ts": "node ./node_modules/@typescript/native/bin/tsc -p src",
@@ -38,7 +38,7 @@
     "lint:fix": "eslint . --fix",
     "watch:theme": "nodemon ./scripts/generate-theme.ts",
     "watch:ts": "npm run build:ts -- -w",
-    "vscode:prepublish": "npm run build && npm run package-web",
+    "vscode:prepublish": "npm run build",
     "package": "vsce package",
     "compile-web": "webpack --config ./build/web-extension.webpack.config.js",
     "watch-web": "webpack --watch --config ./build/web-extension.webpack.config.js",
@@ -116,6 +116,66 @@
         "label": "One Dark Pro Night Flat",
         "uiTheme": "vs-dark",
         "path": "./themes/OneDark-Pro-night-flat.json"
+      },
+      {
+        "label": "Wada One Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark.json"
+      },
+      {
+        "label": "Wada One Dark Deep",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Deep.json"
+      },
+      {
+        "label": "Wada One Dark Vivid",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Vivid.json"
+      },
+      {
+        "label": "Wada One Dark Darker",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Darker.json"
+      },
+      {
+        "label": "Wada One Dark Night Flat",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Night-Flat.json"
+      },
+      {
+        "label": "Wada One Dark Botanical",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Botanical.json"
+      },
+      {
+        "label": "Wada One Dark Mineral",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Mineral.json"
+      },
+      {
+        "label": "Wada One Dark Autumn",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Autumn.json"
+      },
+      {
+        "label": "Wada One Dark Sumi & Gold",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Sumi-Gold.json"
+      },
+      {
+        "label": "Wada One Dark High Separation",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-High-Separation.json"
+      },
+      {
+        "label": "Wada One Dark Vivid HC",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-Vivid-HC.json"
+      },
+      {
+        "label": "Wada One Dark High Separation HC",
+        "uiTheme": "vs-dark",
+        "path": "./themes/WadaOneDark-High-Separation-HC.json"
       }
     ],
     "configuration": {
@@ -143,7 +203,19 @@
             "Retro",
             "Gnome",
             "Dark Modern",
-            "One Dark Pro Night Flat"
+            "One Dark Pro Night Flat",
+            "Wada One Dark",
+            "Wada One Dark Deep",
+            "Wada One Dark Vivid",
+            "Wada One Dark Darker",
+            "Wada One Dark Night Flat",
+            "Wada One Dark Botanical",
+            "Wada One Dark Mineral",
+            "Wada One Dark Autumn",
+            "Wada One Dark Sumi & Gold",
+            "Wada One Dark High Separation",
+            "Wada One Dark Vivid HC",
+            "Wada One Dark High Separation HC"
           ]
         },
         "oneDarkPro.italic": {
@@ -246,12 +318,16 @@
   },
   "icon": "icon.png",
   "keywords": [
+    "wada one dark",
+    "sanzo wada",
     "one dark",
     "onedark",
     "one dark pro",
     "onedark pro",
     "theme",
-    "atom"
+    "atom",
+    "platformio",
+    "arduino"
   ],
   "devDependencies": {
     "@mskelton/eslint-config": "9.3.1",
@@ -279,7 +355,7 @@
     "webpack-cli": "7.2.2"
   },
   "galleryBanner": {
-    "color": "#2d323b",
+    "color": "#23272f",
     "theme": "dark"
   },
   "dependencies": {

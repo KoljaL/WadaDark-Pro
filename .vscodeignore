@@ -14,7 +14,12 @@ screenshots/
 # Dev config files
 .eslintignore
 .gitignore
+eslint.config.mjs
+bun.lock
 nodemon.json
 renovate.json
 **/tsconfig*.json
+.aistudio/
+.playwright-cli/
+temp/
 
